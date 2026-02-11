@@ -169,9 +169,9 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
             case "bubble_list": {
                 if (!args)
                     throw new Error('Arguments are undefined');
-                const result = await bubbleService.list(args.dataType, {
-                    limit: args.limit,
-                    cursor: args.cursor,
+                const result = await bubbleService.list(String(args.dataType), {
+                    limit: args.limit ? Number(args.limit) : undefined,
+                    cursor: args.cursor ? Number(args.cursor) : undefined,
                 });
                 return {
                     content: [
@@ -185,7 +185,7 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
             case "bubble_get": {
                 if (!args)
                     throw new Error('Arguments are undefined');
-                const result = await bubbleService.get(args.dataType, args.id);
+                const result = await bubbleService.get(String(args.dataType), String(args.id));
                 return {
                     content: [
                         {
@@ -198,7 +198,7 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
             case "bubble_create": {
                 if (!args)
                     throw new Error('Arguments are undefined');
-                const result = await bubbleService.create(args.dataType, args.data);
+                const result = await bubbleService.create(String(args.dataType), args.data);
                 return {
                     content: [
                         {
@@ -211,7 +211,7 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
             case "bubble_update": {
                 if (!args)
                     throw new Error('Arguments are undefined');
-                const result = await bubbleService.update(args.dataType, args.id, args.data);
+                const result = await bubbleService.update(String(args.dataType), String(args.id), args.data);
                 return {
                     content: [
                         {
@@ -224,7 +224,7 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
             case "bubble_delete": {
                 if (!args)
                     throw new Error('Arguments are undefined');
-                const result = await bubbleService.delete(args.dataType, args.id);
+                const result = await bubbleService.delete(String(args.dataType), String(args.id));
                 return {
                     content: [
                         {
@@ -237,7 +237,7 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
             case "bubble_workflow": {
                 if (!args)
                     throw new Error('Arguments are undefined');
-                const result = await bubbleService.executeWorkflow(args.workflowName, args.data || {});
+                const result = await bubbleService.executeWorkflow(String(args.workflowName), args.data || {});
                 return {
                     content: [
                         {
